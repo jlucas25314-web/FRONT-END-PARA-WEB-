@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style5.css">
+    <title>Dead by Daylight - Contato</title>
+
+</head>
+<body>
+    <main>
+        <section id="contato">
+            <h2>Entre contato</h2>
+            <p>Seja avisado para futuras update,modos de jogo e bundles novos</p>
+
+            <form action="#" method="post"
+            class="form-contato">
+            <div class="campo">
+                <label for="nome">Nome</label>
+
+
+                <input 
+                 type="text"
+                 id="nome"
+                 name="nome"
+                 placeholder="Como podemos te chamar?"
+                 required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="email">E-mail</label>
+                <input
+                 type="email"
+                 id="email"
+                 name="email"
+                 placeholder="seuemail@exemplo.com"
+                 required
+                 >
+            </div>
+            <!-- tem min e max -->
+            <!-- isso e regex pesquisa depois  -->
+            <div class="campo">
+                <label for="telefone">Telefone (opcional)</label>
+                <input
+                type="tel"
+                id="telefone"
+                name="telefone"
+                placeholder="(21) 90000-0000"
+                pattern="\(?\d{2}\)?\s?\d{5,4}\-?\d{4}"
+                >
+            </div>
+
+            <div class="campo">
+                <label for="idade">Idade</label>
+                <input
+                 type="number"
+                 id="idade"
+                 name="idade"
+                 min="18"            
+                 placeholder="Sua idade"
+                 >
+            </div>
+
+            <button type="submit">Entra em contato</button>
+
+            <button type="reset">Limpa Formulário</button>
+
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>Créditos da página: caso queira saber mais, acesse o <a href="https://deadbydaylight.com/pt-br/" target="_blank">site oficial do Dead by Daylight</a>.</p>
+    </footer>        
+</body>
+</html>

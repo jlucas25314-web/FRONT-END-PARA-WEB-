@@ -1,0 +1,182 @@
+/* ==========================================
+   1. RESET E VARIÁVEIS GLOBAIS
+   ========================================== */
+
+/* O seletor '*' aplica estas regras a TODOS os elementos do HTML */
+* {
+    margin: 0;                   /* Remove espaçamentos externos padrão dos navegadores */
+    padding: 0;                  /* Remove espaçamentos internos padrão */
+    box-sizing: border-box;      /* Garante que largura e altura incluam o padding e a borda sem aumentar o tamanho do elemento */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Define a fonte padrão do site */
+}
+
+/* O ':root' guarda as variáveis de cores para você reutilizar no código facilmente */
+:root {
+    --bg-color: #0b0c10;         /* Cor de fundo principal (preto quase total) */
+    --card-bg: #1f2833;          /* Cor de fundo do cartão do formulário (cinza escuro) */
+    --accent-red: #ff1212;       /* Vermelho vivo temático do Dead by Daylight */
+    --accent-hover: #b30000;     /* Vermelho mais escuro para quando passar o mouse */
+    --text-color: #c5c6c7;       /* Cor cinza claro para textos de leitura */
+    --heading-color: #ffffff;    /* Cor branca para os títulos e rótulos */
+    --input-bg: #0b0c10;         /* Cor do fundo de onde a pessoa digita */
+}
+
+/* ==========================================
+   2. ESTRUTURA GERAL DA PÁGINA (BODY)
+   ========================================== */
+
+body {
+    background-color: var(--bg-color); /* Aplica a cor de fundo preta criada no :root */
+    color: var(--text-color);           /* Define a cor padrão dos textos */
+    display: flex;                      /* Ativa o Flexbox para alinhar os elementos da tela */
+    flex-direction: column;             /* Organiza os elementos em coluna (um abaixo do outro: main, footer) */
+    min-height: 100vh;                  /* Garante que o fundo ocupe no mínimo 100% da altura da tela */
+    justify-content: space-between;     /* Empurra o rodapé para o final e centraliza o resto */
+    align-items: center;                /* Centraliza os elementos horizontalmente no meio da tela */
+    padding: 20px;                      /* Espaço de respiro nas bordas externas em telas pequenas */
+}
+
+/* ==========================================
+   3. CARTÃO DO FORMULÁRIO (MAIN E SECTION)
+   ========================================== */
+
+main {
+    width: 100%;                 /* Ocupa a largura total disponível */
+    max-width: 500px;            /* Impede que o formulário fique esticado demais em telas grandes (limita em 500px) */
+    margin: auto;                /* Ajuda a centralizar a caixa na tela */
+}
+
+#contato {
+    background-color: var(--card-bg);            /* Fundo cinza escuro do cartão */
+    padding: 30px;                               /* Espaço interno para o texto não encostar nas bordas da caixa */
+    border-radius: 8px;                          /* Arredonda os 4 cantos da caixa */
+    box-shadow: 0 0 20px rgba(255, 18, 18, 0.15);/* Sombra/brilho vermelho suave ao redor da caixa */
+    border: 1px solid #333;                      /* Borda fina e discreta em volta da caixa */
+}
+
+#contato h2 {
+    color: var(--heading-color);  /* Cor branca para o título */
+    font-size: 1.8rem;            /* Tamanho da fonte do título */
+    margin-bottom: 8px;           /* Distância entre o título e a frase abaixo dele */
+    text-transform: uppercase;    /* Deixa todo o texto em LETRAS MAIÚSCULAS */
+    letter-spacing: 1px;          /* Aumenta o espaço entre cada letra do título */
+    border-bottom: 2px solid var(--accent-red); /* Cria uma linha vermelha embaixo do título */
+    padding-bottom: 8px;          /* Espaço entre o texto do título e a linha vermelha */
+}
+
+#contato p {
+    font-size: 0.95rem;           /* Tamanho do texto descritivo */
+    margin-bottom: 24px;          /* Distância entre o parágrafo e o primeiro campo do formulário */
+    color: #a0a0a0;               /* Cor do texto em tom cinza médio */
+}
+
+/* ==========================================
+   4. CAMPOS DE ENTRADA (INPUTS)
+   ========================================== */
+
+.form-contato {
+    display: flex;                /* Ativa o Flexbox dentro do formulário */
+    flex-direction: column;       /* Coloca um campo abaixo do outro */
+    gap: 18px;                    /* Cria um espaço automático de 18px entre cada campo */
+}
+
+.campo {
+    display: flex;                /* Ativa o Flexbox no bloco do campo */
+    flex-direction: column;       /* Coloca a legenda (label) acima do campo de digitar (input) */
+    gap: 6px;                     /* Espaço entre a legenda e a caixa de digitação */
+}
+
+.campo label {
+    font-size: 0.9rem;            /* Tamanho do texto da legenda */
+    font-weight: 600;             /* Deixa a fonte semi-negrito */
+    color: var(--heading-color);  /* Cor branca para destacar */
+}
+
+.campo input {
+    background-color: var(--input-bg); /* Fundo bem escuro para o campo */
+    border: 1px solid #444;             /* Borda fina cinza */
+    color: #fff;                        /* Texto digitado pelo usuário fica na cor branca */
+    padding: 12px;                      /* Espaço interno para o texto não ficar colado nas bordas do input */
+    border-radius: 4px;                 /* Leve arredondamento nos cantos da caixa de texto */
+    font-size: 1rem;                    /* Tamanho do texto dentro da caixa */
+    transition: border-color 0.3s, box-shadow 0.3s; /* Faz a mudança de cor da borda ser suave (demora 0.3s) */
+}
+
+/* O ':focus' é acionado no momento em que o usuário CLICA dentro da caixa de texto */
+.campo input:focus {
+    outline: none;                      /* Remove aquela linha padrão amarela/azul que o navegador cria */
+    border-color: var(--accent-red);    /* Troca a cor da borda para vermelho */
+    box-shadow: 0 0 8px rgba(255, 18, 18, 0.4); /* Cria um brilho vermelho ao redor do input ativo */
+}
+
+/* Estiliza o texto explicativo temporário que fica dentro da caixa (placeholder) */
+.campo input::placeholder {
+    color: #666;                        /* Cor cinza escuro para o texto de ajuda */
+}
+
+/* ==========================================
+   5. BOTÕES
+   ========================================== */
+
+/* Estilos específicos para o botão de Enviar */
+button[type="submit"] {
+    background-color: var(--accent-red);/* Fundo vermelho chamativo */
+    color: #fff;                        /* Texto em cor branca */
+    border: none;                       /* Remove bordas do botão */
+    padding: 12px;                      /* Altura e largura interna do botão */
+    font-size: 1rem;                    /* Tamanho do texto */
+    font-weight: bold;                  /* Texto em negrito */
+    text-transform: uppercase;          /* Letras maiúsculas */
+    border-radius: 4px;                 /* Cantos levemente arredondados */
+    cursor: pointer;                    /* Transforma o ponteiro do mouse na "mãozinha" de clique */
+    margin-top: 10px;                   /* Dá um espaço extra acima do botão */
+    transition: background-color 0.3s, transform 0.1s; /* Suaviza as animações do botão */
+}
+
+/* O ':hover' ativa quando o usuário passa o mouse em cima do botão */
+button[type="submit"]:hover {
+    background-color: var(--accent-hover); /* Muda para um tom de vermelho mais escuro */
+}
+
+/* O ':active' ativa no exato milissegundo em que o botão é CLICADO */
+button[type="submit"]:active {
+    transform: scale(0.98);             /* Encolhe o botão levemente (efeito de afundar ao clicar) */
+}
+
+/* Estilos específicos para o botão de Limpar Formulário */
+button[type="reset"] {
+    background-color: transparent;      /* Fundo transparente para não chamar tanta atenção */
+    color: #888;                        /* Texto em tom cinza */
+    border: 1px solid #444;             /* Borda fina em tom de cinza */
+    padding: 10px;                      /* Espaçamento interno */
+    font-size: 0.85rem;                 /* Texto um pouco menor que o botão principal */
+    border-radius: 4px;                 /* Cantos arredondados */
+    cursor: pointer;                    /* Ponteiro em formato de mãozinha */
+    transition: background-color 0.3s, color 0.3s; /* Animação suave para as cores */
+}
+
+button[type="reset"]:hover {
+    background-color: #333;             /* Fica com fundo cinza escuro ao passar o mouse */
+    color: #fff;                        /* Texto muda para branco */
+}
+
+/* ==========================================
+   6. RODAPÉ (FOOTER)
+   ========================================== */
+
+footer {
+    margin-top: 40px;                   /* Espaço acima do rodapé para afastar do formulário */
+    text-align: center;                 /* Centraliza o texto do rodapé */
+    font-size: 0.85rem;                 /* Tamanho de letra menor */
+}
+
+footer a {
+    color: var(--accent-red);           /* Deixa o link na cor vermelha do tema */
+    text-decoration: none;              /* Remove o sublinhado padrão dos links */
+    font-weight: bold;                  /* Deixa o texto do link em negrito */
+}
+
+/* Ao passar o mouse por cima do link do rodapé */
+footer a:hover {
+    text-decoration: underline;         /* Recoloca o sublinhado apenas quando passa o mouse */
+}
