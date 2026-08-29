@@ -1,0 +1,309 @@
+/*
+============================================================
+DESAFIO — CSS
+============================================================
+
+Crie uma identidade visual para a página.
+
+REQUISITOS OBRIGATÓRIOS
+------------------------------------------------------------
+
+1. Defina uma cor de fundo para a página.
+
+2. Escolha uma família tipográfica.
+
+3. Defina uma aparência para os títulos.
+
+4. Personalize o cabeçalho .topo.
+
+5. Personalize a navegação .menu.
+
+6. Crie uma aparência visual para .obra.
+
+7. Faça as imagens da galeria ocuparem adequadamente
+   o espaço disponível.
+
+8. Crie espaçamento adequado entre as seções.
+
+9. Personalize os links.
+
+10. Crie um efeito :hover para os links da navegação.
+
+11. Personalize o formulário.
+
+12. Personalize o botão do formulário.
+
+13. Personalize o rodapé.
+
+REGRAS
+------------------------------------------------------------
+
+- Não é necessário reproduzir um design específico.
+- Escolha sua própria identidade visual.
+- Evite criar CSS para algo que o Bootstrap já resolve bem.
+- Evite utilizar Bootstrap apenas por utilizar.
+- Teste suas decisões visualmente.
+
+DESAFIO EXTRA
+------------------------------------------------------------
+
+Utilize pelo menos uma propriedade CSS que ainda não tenha
+sido utilizada durante as aulas.
+
+Explique em um comentário qual foi a propriedade e por que
+você decidiu utilizá-la.
+
+============================================================
+*/
+
+
+/* ==========================================================
+   CONFIGURAÇÕES GERAIS
+   ========================================================== */
+
+   body {
+    background-color: #f4f1ea;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+    margin: 0;
+}
+
+
+/* ==========================================================
+   CABEÇALHO
+   ========================================================== */
+
+.topo {
+    background-color: #1c1c1c;
+    color: white;
+    padding: 50px 0;
+    text-align: center;
+}
+
+.topo h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.topo p {
+    color: #cccccc;
+    margin: 0;
+}
+
+
+/* ==========================================================
+   MENU
+   ========================================================== */
+
+.menu {
+    background-color: #292929;
+}
+
+.menu ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.menu a {
+    display: block;
+    padding: 15px 10px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.menu a:hover {
+    color: #f5c542;
+}
+
+
+/* ==========================================================
+   ÁREA PRINCIPAL
+   ========================================================== */
+
+#inicio {
+    padding-top: 50px;
+    padding-bottom: 30px;
+}
+
+#obras {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+#sobre {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.informacao {
+    background-color: #1c1c1c;
+    color: white;
+    padding: 30px;
+    margin-top: 30px;
+    margin-bottom: 40px;
+    border-radius: 10px;
+}
+
+.informacao h2 {
+    margin-top: 0;
+}
+
+.informacao a {
+    color: #f5c542;
+    font-weight: bold;
+}
+
+#contato {
+    padding-top: 30px;
+    padding-bottom: 50px;
+}
+
+
+/* ==========================================================
+   OBRAS
+   ========================================================== */
+
+.obra {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+
+    /*
+    DESAFIO EXTRA:
+    A propriedade transition cria uma transição suave
+    quando a aparência da obra muda com o :hover.
+    Isso melhora a experiência visual do usuário.
+    */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.obra:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.obra img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.obra h3 {
+    font-size: 1.4rem;
+    margin: 20px 20px 10px;
+}
+
+.obra p {
+    margin: 0 20px 20px;
+    color: #666;
+}
+
+
+/* ==========================================================
+   FORMULÁRIO
+   ========================================================== */
+
+form {
+    max-width: 700px;
+}
+
+form div {
+    margin-bottom: 20px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+form textarea {
+    resize: vertical;
+}
+
+form button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    background-color: #1c1c1c;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: #f5c542;
+    color: #1c1c1c;
+}
+
+
+/* ==========================================================
+   RODAPÉ
+   ========================================================== */
+
+.rodape {
+    background-color: #1c1c1c;
+    color: white;
+    text-align: center;
+    padding: 30px 0;
+}
+
+.rodape a {
+    color: #f5c542;
+    text-decoration: none;
+}
+
+.rodape a:hover {
+    text-decoration: underline;
+}
+
+
+/*
+============================================================
+ESPAÇO LIVRE
+
+Se precisar criar novas regras CSS, faça isso abaixo.
+
+============================================================
+*/
+
+
+/* ==========================================================
+   RESPONSIVIDADE
+   ========================================================== */
+
+@media (max-width: 767px) {
+
+    .topo h1 {
+        font-size: 2.2rem;
+    }
+
+    .menu ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+    }
+
+    .menu a {
+        padding: 10px;
+    }
+
+}
